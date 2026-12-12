@@ -88,9 +88,10 @@ GCODE.renderer = (function(){
 
     var reRender = function(){
         var gCodeOpts = GCODE.gCodeReader.getOptions();
-        var p1 = ctx.transformedPoint(0,0);
-        var p2 = ctx.transformedPoint(canvas.width,canvas.height);
-        ctx.clearRect(p1.x,p1.y,p2.x-p1.x,p2.y-p1.y);
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
         drawGrid();
         if(renderOptions['alpha']){ctx.globalAlpha = 0.6;}
         else {ctx.globalAlpha = 1;}
@@ -472,9 +473,10 @@ GCODE.renderer = (function(){
                 drawGrid();
             }else{
                 if(layerNum < model.length){
-                    var p1 = ctx.transformedPoint(0,0);
-                    var p2 = ctx.transformedPoint(canvas.width,canvas.height);
-                    ctx.clearRect(p1.x,p1.y,p2.x-p1.x,p2.y-p1.y);
+                    ctx.save();
+                    ctx.setTransform(1, 0, 0, 1, 0, 0);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.restore();
                     drawGrid();
                     if(renderOptions['alpha']){ctx.globalAlpha = 0.6;}
                     else {ctx.globalAlpha = 1;}
