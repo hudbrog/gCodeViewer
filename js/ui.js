@@ -435,7 +435,8 @@ GCODE.ui = (function(){
                 myCodeMirror.focus();
             });
 
-            this.worker = new Worker('js/Worker.js');
+            var blob = new Blob([document.querySelector('#worker-code').textContent], { type: "text/javascript" });
+            this.worker = new Worker(window.URL.createObjectURL(blob));
 
             this.worker.addEventListener('message', processMessage, false);
 
@@ -448,7 +449,7 @@ GCODE.ui = (function(){
                 lineNumbers: true,
                 gutters: ['CodeMirror-linenumbers']
             });
-            myCodeMirror.setSize("680","640");
+            myCodeMirror.setSize("100%", window.innerHeight - 100);
 //            console.log(myCodeMirror);
             chooseAccordion('fileAccordionTab');
 
